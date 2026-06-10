@@ -1,0 +1,8 @@
+# Production Database Configuration
+DB_URL=postgresql://app_user:db-secr3t-p@ssword-99@prod-db.internal.net:5432/loans_db
+BACKUP_DB_URL=mysql://admin:my-sql-root-password@10.0.4.15:3306/backup_db
+
+# AWS Storage Settings
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+S3_BUCKET_NAME=nbfc-customer-documents-prod

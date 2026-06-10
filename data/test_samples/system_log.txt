@@ -1,0 +1,5 @@
+2026-06-10T09:20:11.453Z [INFO] Connection established from IP 192.168.1.105
+2026-06-10T09:20:12.110Z [WARN] Request from user unauthorized. Bearer token invalid.
+Token: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4iLCJyb2xlIjoic3VwZXJfdXNlciJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+2026-06-10T09:20:13.002Z [ERROR] Failed to load configuration template. File not found at internal server path: /etc/nginx/nginx.conf.
+2026-06-10T09:20:13.003Z [ERROR] System stack trace logged to: /var/log/nginx/error.log
