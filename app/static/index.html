@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIMasker — Developer Console</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar config panel -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-user-shield logo-icon"></i>
+                <h2>PIIMasker</h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-sliders"></i> Active Filters</h3>
+                <div class="select-all-bar">
+                    <button class="btn btn-small btn-text" id="btn-select-all">Select All</button>
+                    <button class="btn btn-small btn-text" id="btn-clear-all">Clear All</button>
+                </div>
+                
+                <div class="entity-groups-container" id="entities-container">
+                    <div class="loading-entities">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading entities catalog...
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main dashboard content -->
+        <main class="main-content">
+            <!-- Header bar with health status -->
+            <header class="header-bar">
+                <div class="title-meta">
+                    <h1>Developer Console</h1>
+                    <p>Stateless Sensitive Data Redaction Pipeline</p>
+                </div>
+                <div class="status-indicator" id="system-status">
+                    <span class="status-dot degraded"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="tab-link active" data-tab="tab-sandbox"><i class="fa-solid fa-code"></i> Interactive Sandbox</button>
+                <button class="tab-link" data-tab="tab-batch"><i class="fa-solid fa-layer-group"></i> Batch Processor</button>
+                <button class="tab-link" data-tab="tab-auditor"><i class="fa-solid fa-shield-halved"></i> Verification Auditor</button>
+            </div>
+
+            <!-- Tab 1: Interactive Sandbox -->
+            <section class="tab-content active" id="tab-sandbox">
+                <div class="sandbox-grid">
+                    <div class="panel-input">
+                        <div class="panel-header">
+                            <h3>Raw Input Unstructured Text</h3>
+                            <div class="presets-dropdown">
+                                <button class="btn btn-small btn-secondary" id="btn-presets">Load Sample Preset <i class="fa-solid fa-chevron-down"></i></button>
+                                <div class="dropdown-content" id="presets-list">
+                                    <a href="#" data-preset="ticket">Customer Ticket (PII & PAN)</a>
+                                    <a href="#" data-preset="logs">System Log (IP, JWT, Path)</a>
+                                    <a href="#" data-preset="db">DB Leak (DB URL & AWS Key)</a>
+                                </div>
+                            </div>
+                        </div>
+                        <textarea class="textarea-input" id="sandbox-input" placeholder="Type or paste unstructured text containing PII (names, emails, phone numbers, JWTs, bank accounts, etc.)..."></textarea>
+                        <div class="actions-row">
+                            <button class="btn btn-secondary" id="btn-analyze"><i class="fa-solid fa-magnifying-glass"></i> Analyze Spans</button>
+                            <button class="btn btn-primary" id="btn-redact"><i class="fa-solid fa-shield"></i> Redact Text</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-output">
+                        <div class="panel-header">
+                            <h3>Processed Output</h3>
+                            <div class="view-toggles">
+                                <button class="view-toggle active" data-view="redacted">Redacted Text</button>
+                                <button class="view-toggle" data-view="highlights">Highlights Map</button>
+                            </div>
+                        </div>
+                        
+                        <div class="output-container">
+                            <div class="output-text-area" id="sandbox-output-text">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-terminal"></i>
+                                    <p>Submit text to view redacted outputs or highlights map.</p>
+                                </div>
+                            </div>
+                            <!-- Highlights View -->
+                            <div class="output-text-area hidden" id="sandbox-output-highlights"></div>
+                        </div>
+
+                        <!-- Statistics panel -->
+                        <div class="stats-panel" id="sandbox-stats">
+                            <div class="stat-card">
+                                <span class="stat-val" id="stat-count">0</span>
+                                <span class="stat-lbl">PII Blocked</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-val" id="stat-latency">0ms</span>
+                                <span class="stat-lbl">Latency</span>
+                            </div>
+                            <div class="stat-breakdown">
+                                <h4>Entity breakdown</h4>
+                                <div class="breakdown-tags" id="stat-breakdown-tags">
+                                    <span class="no-detections-msg">No detections yet.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Batch Processor -->
+            <section class="tab-content" id="tab-batch">
+                <div class="batch-container">
+                    <div class="drop-zone" id="batch-drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                        <h3>Drag & drop text/log files here</h3>
+                        <p>or click to browse local files (Up to 50 items, .txt or .log files supported)</p>
+                        <input type="file" id="batch-file-input" multiple accept=".txt,.log" style="display: none;">
+                    </div>
+                    
+                    <div class="batch-workspace hidden" id="batch-workspace">
+                        <div class="workspace-header">
+                            <div class="batch-meta">
+                                <h3>Batch Processing Queue (<span id="batch-queue-count">0</span> files loaded)</h3>
+                            </div>
+                            <button class="btn btn-primary" id="btn-process-batch"><i class="fa-solid fa-play"></i> Process Batch</button>
+                        </div>
+                        
+                        <div class="batch-grid">
+                            <div class="queue-panel">
+                                <ul class="queue-list" id="batch-queue-list"></ul>
+                            </div>
+                            
+                            <div class="compare-panel">
+                                <div class="panel-header">
+                                    <h3 id="batch-item-title">Select an item from the queue to view results</h3>
+                                </div>
+                                <div class="compare-split">
+                                    <div class="compare-column">
+                                        <h4>Original Text</h4>
+                                        <div class="compare-view" id="batch-original-view"></div>
+                                    </div>
+                                    <div class="compare-column">
+                                        <h4>Redacted Output</h4>
+                                        <div class="compare-view" id="batch-redacted-view"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Verification Auditor -->
+            <section class="tab-content" id="tab-auditor">
+                <div class="auditor-grid">
+                    <div class="auditor-inputs">
+                        <div class="panel-header">
+                            <h3>Original vs Redacted Verification</h3>
+                        </div>
+                        
+                        <div class="audit-input-group">
+                            <label for="audit-original"><i class="fa-solid fa-file-lines"></i> Original Text</label>
+                            <textarea id="audit-original" placeholder="Paste the original unredacted text..."></textarea>
+                        </div>
+                        
+                        <div class="audit-input-group">
+                            <label for="audit-redacted"><i class="fa-solid fa-file-shield"></i> Redacted Text (To Verify)</label>
+                            <textarea id="audit-redacted" placeholder="Paste the redacted text here to check if any sensitive data was missed..."></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary full-width" id="btn-audit"><i class="fa-solid fa-magnifying-glass-shield"></i> Run Compliance Check</button>
+                    </div>
+                    
+                    <div class="auditor-results">
+                        <div class="panel-header">
+                            <h3>Auditor Verification Report</h3>
+                        </div>
+                        
+                        <div class="audit-report-container" id="audit-report-area">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                <p>Submit original and redacted text to check for PII leakage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

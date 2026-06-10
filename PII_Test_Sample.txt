@@ -1,0 +1,25 @@
+PIIMasker Verification Test Document
+===================================
+
+Dear Auditing Team,
+
+Please find below the mock sensitive details collected during the support session on June 10, 2026.
+
+1. CUSTOMER IDENTITY (Standard PII & Financial India)
+--------------------------------------------------
+Customer Name: Yash Bodake
+Primary Email: yash.bodake@nbfc-finance.in
+Active Contact: +91 99887 76655
+Income Tax PAN Card: ABCDE1234F
+Aadhaar Card UID: 9988 7766 5544
+Indian Bank Account: 123456789012 (Savings Account)
+
+2. SYSTEM CREDENTIALS & SENSITIVE PATHS (Security & IT)
+---------------------------------------------------
+Leak Source Server: 10.0.1.205
+Database Connection URL: postgresql://readonly_user:password123@prod-db.corp.net:5432/user_db
+Authorization Token: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYXVkaXRvciIsInJvbGUiOiJhZG1pbiJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+Leaked Configuration File: /etc/nginx/nginx.conf
+System Log Output Path: /var/log/syslog
+
+Please run this text through the PIIMasker redaction console to confirm that all 10+ sensitive entities are replaced with correct typed placeholders.

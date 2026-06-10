@@ -1,6 +1,8 @@
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from app.config import settings
 from app.engine.analyzer import init_engine
 from app.engine.router_analyze import router as analyze_router
@@ -31,6 +33,14 @@ app = FastAPI(
 # Register routers
 app.include_router(analyze_router)
 app.include_router(redact_router)
+
+@app.get("/dashboard")
+def get_dashboard() -> FileResponse:
+    """Serve the HTML dashboard page."""
+    return FileResponse("app/static/index.html")
+
+# Mount static files directory
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 @app.get("/")
 def read_root():

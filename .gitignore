@@ -1,20 +1,21 @@
+# Python caches
 __pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-dist/
-build/
-.env
-.venv/
-venv/
-*.egg
+*.pyc
+*.pyo
+*.pyd
+
+# Testing & coverage
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-htmlcov/
 .coverage
-*.cover
-.idea/
-.vscode/
-*.swp
-*.swo
+htmlcov/
+.cov/
+
+# Local environment
+.env
+
+# Application runtime logs and PIDs
+app.log
+app.pid
+
+# System files
+.DS_Store
